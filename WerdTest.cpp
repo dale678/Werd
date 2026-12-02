@@ -32,10 +32,15 @@ TEST(WerdTest, distance_test1) {
 
 TEST(WerdTest, distance_test2) {
   Werd game("Secret");
-  ASSERT_EQ( 1, game.distance("Password") );
+  ASSERT_EQ( 6, game.distance("Password") );
 }
 
-// TEST(WerdTest, smoke_test) {
-//   Werd game("Secret");
-//   ASSERT_EQ( true, game.guess("Secret") );
-// }
+TEST(WerdTest, distance_test3) {
+  Werd game("Secret");
+  ASSERT_EQ( 0, game.distance("Secret") );
+}
+
+TEST(WerdTest, distance_test4) {
+  Werd game("Secret");
+  ASSERT_EQ( 6, game.distance("      ") );
+}
