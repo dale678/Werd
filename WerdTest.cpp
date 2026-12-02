@@ -19,3 +19,23 @@ TEST(WerdTest, smoke_test) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
 }
+
+TEST(WerdTest, wrong_guess_same_len) {
+  Werd game("Secret");
+  ASSERT_EQ( false, game.guess("Tecret") );
+}
+
+TEST(WerdTest, distance_test1) {
+  Werd game("Secret");
+  ASSERT_EQ( 1, game.distance("Tecret") );
+}
+
+TEST(WerdTest, distance_test2) {
+  Werd game("Secret");
+  ASSERT_EQ( 1, game.distance("Password") );
+}
+
+// TEST(WerdTest, smoke_test) {
+//   Werd game("Secret");
+//   ASSERT_EQ( true, game.guess("Secret") );
+// }
